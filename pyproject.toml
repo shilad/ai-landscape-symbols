@@ -12,7 +12,6 @@ dependencies = [
 
 [project.scripts]
 landscape-symbols = "landscape_symbols.main:main"
-landscape-review = "landscape_symbols.review_cli:main"
 landscape-legend = "landscape_symbols.legend:main"
 
 [tool.setuptools.packages.find]
