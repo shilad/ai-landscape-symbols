@@ -1,0 +1,19 @@
+[project]
+name = "landscapedesignsymbols"
+version = "0.1.0"
+description = "Generate landscape design symbols for plants using OpenAI's Responses API"
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=1.60",
+    "pillow>=10.0",
+    "python-dotenv>=1.0",
+    "tqdm>=4.0",
+]
+
+[project.scripts]
+landscape-symbols = "landscape_symbols.main:main"
+landscape-review = "landscape_symbols.review_cli:main"
+landscape-legend = "landscape_symbols.legend:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
