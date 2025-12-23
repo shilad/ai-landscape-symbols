@@ -1,7 +1,6 @@
 # Output
 output/
 test_output/
-legend.png
 
 # Python
 __pycache__/

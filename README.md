@@ -2,6 +2,8 @@
 
 Generate professional landscape architecture symbols for plants using AI. Creates transparent PNG symbols suitable for landscape design plans and CAD software.
 
+![Symbol Legend](examples/legend.png)
+
 ## Features
 
 - **AI-Powered Generation**: Uses OpenAI's Responses API with gpt-5.2 and image generation
@@ -17,8 +19,8 @@ Requires Python 3.13+
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/LandscapeDesignSymbols.git
-cd LandscapeDesignSymbols
+git clone https://github.com/shilad/ai-landscape-symbols.git
+cd ai-landscape-symbols
 
 # Create virtual environment
 python -m venv .venv
@@ -32,16 +34,28 @@ export OPENAI_API_KEY="your-key-here"
 # Or create a .env file with: OPENAI_API_KEY=your-key-here
 ```
 
+## Included Data
+
+The repository includes `examples/ornamental_plants.csv` with 60 ornamental plants organized by category:
+
+- **Trees** (10): Japanese Maples, Katsura, Serviceberry, Cherry, Plum, Peach
+- **Shrubs** (16): Smoke Bush, Hydrangea, Ninebark, Butterfly Bush, Rose
+- **Flowers** (11): Echinacea, Eryngium, Salvia, Bleeding Heart, Goatsbeard
+- **Bulbs** (4): Allium, Daylily, Iris, Canna
+- **Foliage** (10): Hosta, Heuchera, Helleborus, Amsonia, Sedum
+- **Groundcover** (8): Thyme, Phlox, Juniper, Dianthus
+- **Grass** (1): Hakone Grass
+
 ## Usage
 
 ### Generate Symbols
 
 ```bash
-# Basic usage
-landscape-symbols -i plants.csv -o output/
+# Using included plant list
+landscape-symbols -i examples/ornamental_plants.csv -o output/
 
 # With options
-landscape-symbols -i plants.csv -o output/ \
+landscape-symbols -i examples/ornamental_plants.csv -o output/ \
   --workers 5 \
   --max-attempts 3 \
   --reasoning low
@@ -50,7 +64,7 @@ landscape-symbols -i plants.csv -o output/ \
 ### Generate Legend
 
 ```bash
-landscape-legend -i plants.csv -d output/256x256 -o legend.png
+landscape-legend -i examples/ornamental_plants.csv -d output/256x256 -o examples/legend.png
 ```
 
 ## CSV Format

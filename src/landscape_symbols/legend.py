@@ -146,8 +146,8 @@ def generate_legend(
         category_layouts[category] = {"rows": rows, "height": category_height}
         total_height += category_height + padding
 
-    # Create the legend image
-    legend = Image.new("RGB", (max_row_width, total_height), (255, 255, 255))
+    # Create the legend image with transparent background
+    legend = Image.new("RGBA", (max_row_width, total_height), (255, 255, 255, 0))
     draw = ImageDraw.Draw(legend)
 
     y = padding
@@ -183,12 +183,10 @@ def generate_legend(
                         symbol = Image.open(image_path)
                         # Resize to target size
                         symbol = symbol.resize((symbol_size, symbol_size), Image.Resampling.LANCZOS)
-                        if symbol.mode == "RGBA":
-                            # Create white background for transparent images
-                            bg = Image.new("RGB", symbol.size, (255, 255, 255))
-                            bg.paste(symbol, mask=symbol.split()[3])
-                            symbol = bg
-                        legend.paste(symbol, (x + x_offset, y + y_offset))
+                        if symbol.mode != "RGBA":
+                            symbol = symbol.convert("RGBA")
+                        # Paste with transparency mask
+                        legend.paste(symbol, (x + x_offset, y + y_offset), mask=symbol)
                     except Exception as e:
                         print(f"Error loading {filename}: {e}")
                         draw.rectangle(
